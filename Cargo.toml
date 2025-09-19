@@ -1,0 +1,3 @@
+[workspace]
+members = ["kyc-domain", "kyc-service"]
+resolver = "2"
