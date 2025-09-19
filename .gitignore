@@ -1,20 +1,61 @@
 # Rust build artifacts
 /target/
 **/target/
+Cargo.lock
 
-# Cargo lock file (include for applications, exclude for libraries)
-# Cargo.lock
+# Rust debug files
+*.pdb
 
 # IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
 
 # OS files
 .DS_Store
 Thumbs.db
+*.tmp
 
 # Environment files
 .env
 .env.local
+.env.production
+.env.test
+
+# Logs
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+temp/
+tmp/
+
+# Documentation build
+book/
+
+# Coverage reports
+tarpaulin-report.html
+coverage/
+
+# Backup files
+*.bak
+*.backup
+
+# KYC-specific files
+# Sensitive data files
+/data/
+/uploads/
+/documents/
+*.pdf
+*.doc
+*.docx
+
+# Configuration overrides
+config.local.*

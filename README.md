@@ -106,6 +106,17 @@ cargo check
 
 ## Example Usage
 
+### Running the Service
+```bash
+# Start the service
+cargo run -p kyc-service
+
+# In another terminal, test the endpoints
+curl http://localhost:8080/healthz  # Returns "ok"
+curl http://localhost:8080/         # Returns sample KYC data
+```
+
+### Sample API Response
 The service provides sample KYC data when called. Here's an example response structure:
 
 ```json
@@ -130,6 +141,35 @@ The service provides sample KYC data when called. Here's an example response str
   }
 }
 ```
+
+### Using the Test Script
+The included `kyc_api_examples.sh` script demonstrates how to interact with the API:
+
+```bash
+# Make the script executable and run it
+chmod +x kyc_api_examples.sh
+./kyc_api_examples.sh
+```
+
+This script shows examples of creating legal entities, natural persons, and KYC cases.
+
+## Workspace Structure
+
+This project uses Cargo workspace with two main packages:
+
+- **kyc-domain**: Contains all domain types and data structures
+- **kyc-service**: Web service that exposes the domain types via REST API
+
+## Next Steps
+
+This is a foundational scaffold for a KYC platform. To extend it for production use, consider:
+
+- Adding database persistence layer
+- Implementing authentication and authorization
+- Adding more comprehensive API endpoints (CRUD operations)
+- Implementing actual screening provider integrations
+- Adding validation and business rules
+- Setting up proper logging and monitoring
 
 ## License
 
